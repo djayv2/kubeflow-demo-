@@ -1,8 +1,11 @@
 {
-    "name": "Kubeflow Pipelines Dev",
-    "image": "mcr.microsoft.com/devcontainers/python:3.11",
+    "name": "Kubeflow Pipelines (Jammy)",
+    "image": "mcr.microsoft.com/devcontainers/python:3.11-jammy",
     "features": {
-        "ghcr.io/devcontainers/features/docker-in-docker:1": {},
+        "ghcr.io/devcontainers/features/docker-in-docker:1": {
+            "version": "latest",
+            "dockerDashComposeVersion": "v2"
+        },
         "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
             "version": "latest"
         }
@@ -11,10 +14,12 @@
         "vscode": {
             "extensions": [
                 "ms-kubernetes-tools.vscode-kubernetes-tools",
-                "ms-python.python"
+                "ms-python.python",
+                "ms-azuretools.vscode-docker"
             ]
         }
     },
     "forwardPorts": [8080],
-    "postCreateCommand": "curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | TAG=v5.6.0 bash"
+    "postCreateCommand": "curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | TAG=v5.6.0 bash && pip install kfp",
+    "remoteUser": "vscode"
 }
